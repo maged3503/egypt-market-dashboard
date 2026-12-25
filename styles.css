@@ -4,3 +4,66 @@
 .live-source-ticker a{text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:7px;font-size:11px}.live-source-ticker a b{color:#16a278;font-size:10px}.source-all-link{color:var(--gold);font-size:10px;text-decoration:none}.stock-source-row{display:grid;grid-template-columns:34px 1fr auto;align-items:center;height:44px;border-bottom:1px solid #f1f3f6;text-decoration:none;color:var(--ink)}.chart-wrap{position:relative}.chart-wrap canvas{width:100%;height:100%}.chart-empty{position:absolute;inset:0;display:grid;place-items:center;color:#9aa5b4;font-size:11px}.chart-empty[hidden]{display:none}@media(max-width:900px){.main-nav{display:none}.topbar-inner{padding:0 16px}.header-actions{margin-right:auto}.market-status{display:none}.ticker{gap:14px;margin-right:12px}.ticker div:nth-child(n+4){display:none}.container{max-width:100%}.page{padding:10px 12px 30px}.hero-grid{grid-template-columns:1fr}.side-column{display:grid;grid-template-columns:1fr 1fr}.indices-table{grid-template-columns:1fr 1fr}.bottom-grid{grid-template-columns:1fr}.date-box{margin-right:auto}.strip-inner{padding:0 12px}}@media(max-width:600px){.brand small{display:none}.subscribe{display:none}.ticker div:nth-child(n+3){display:none}.hero-grid{display:block}.side-column{display:block;margin-top:12px}.mini-card{margin-bottom:12px}.quote-row strong{font-size:31px}.chart-wrap{height:220px}.indices-table{grid-template-columns:1fr}.index-col{border-left:0;border-bottom:1px solid var(--line)}.bottom-grid{display:block}.news-card{margin-bottom:12px}.main-card{padding:14px}.market-strip{height:50px}.strip-inner{height:50px}.page{padding-top:4px}.breadcrumb{display:none}}
 
 .financial-section,.analysts-section{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px}.section-description{margin:5px 0 0;color:#8390a1;font-size:12px}.financial-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}.financial-card{border:1px solid var(--line);border-radius:9px;padding:16px;background:linear-gradient(145deg,#fff,#f8fafc)}.financial-card span{font-size:10px;color:#8c98a8}.financial-card h3{font-size:13px;margin:6px 0}.financial-card>b{display:block;font-size:24px;letter-spacing:-.5px}.financial-card small{display:block;font-size:10px;color:#8793a3;margin-top:5px}.data-source-note{margin-top:14px;padding:10px 12px;background:#fff8e8;border:1px solid #f0d59c;border-radius:7px;color:#785512;font-size:11px}.analyst-empty{margin-top:16px;border:1px dashed #d9e1eb;border-radius:9px;background:#f8fafc;padding:28px 18px;text-align:center}.analyst-icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f6eddb;color:#b18a43;font-size:22px;margin:0 auto 10px}.analyst-empty h3{font-size:15px;margin:0 0 7px}.analyst-empty p{max-width:650px;margin:0 auto;color:#7e8a9a;font-size:12px;line-height:1.9}@media(max-width:700px){.financial-section,.analysts-section{padding:14px}.financial-cards{grid-template-columns:1fr 1fr}.financial-card{padding:12px}.financial-card>b{font-size:20px}.main-nav{gap:12px}}@media(max-width:450px){.financial-cards{grid-template-columns:1fr}.financial-card>b{font-size:24px}}
+
+/* Financial news portal redesign — original Egypt market identity */
+:root{--ink:#172536;--muted:#778598;--line:#e3e8ef;--green:#138665;--red:#c94e58;--gold:#c5a05d;--navy:#14283e}
+body{background:#f1f4f7;color:#1c2b3c;font-family:'Cairo','Noto Sans Arabic',sans-serif}
+.container{max-width:1240px;padding-left:18px;padding-right:18px}
+.topbar{height:84px;background:#14283e;border-bottom:4px solid #c5a05d;color:white;box-shadow:0 3px 12px #14283e18}
+.topbar-inner{height:80px;gap:28px}
+.brand strong{color:#fff;font-size:20px;font-weight:800;letter-spacing:-.4px}
+.brand small{color:#b8c5d4;font-size:11px}
+.brand-mark{background:#c5a05d;color:#14283e;border:3px solid #e4d3a9;width:46px;height:46px}
+.main-nav{gap:0}
+.main-nav a{color:#d5dfeb;padding:0 15px;font-size:12px;border-bottom:0;border-top:3px solid transparent;transition:.2s}
+.main-nav a:hover,.main-nav a.active{color:#fff;background:#203951;border-top-color:#c5a05d}
+.header-actions .icon-button{color:#e5edf5}
+.subscribe{background:#c5a05d;color:#14283e;font-weight:800;border-radius:4px}
+.market-strip{background:#fff;border-bottom:1px solid #dfe5ec;box-shadow:0 2px 6px #18283b08}
+.market-status{width:210px}.market-status b{font-size:13px;color:#24364a}
+.ticker{gap:24px}.ticker div{padding:0 12px;border-left:1px solid #edf0f4}.ticker b{color:#20344a;font-weight:800}
+.date-box b{color:#344a61}
+.page{padding-top:16px}
+.breadcrumb{font-size:10px}
+.portal-heading{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;margin:4px 0 14px;background:linear-gradient(110deg,#14283e,#203b57);color:#fff;border-radius:5px;border-right:5px solid #c5a05d}
+.portal-kicker{font-size:9px;letter-spacing:1.5px;color:#c5a05d;font-weight:700}
+.portal-heading h1{font-size:23px;line-height:1.5;margin:2px 0 0;font-weight:800}
+.portal-heading p{font-size:11px;color:#c2cfdd;margin:0}
+.portal-date{text-align:left;border-right:1px solid #ffffff30;padding-right:20px;display:flex;flex-direction:column;gap:3px}
+.portal-date span{font-size:10px;color:#c2cfdd}.portal-date b{font-size:12px;color:#f3dfb5}
+.data-notice{margin:0 0 14px;padding:10px 15px;background:#fff;border:1px solid #e4e9ef;border-right:3px solid #c5a05d;border-radius:4px;color:#69788b;font-size:11px}
+.data-notice strong{color:#35485e}
+.main-card,.mini-card,.indices-section,.news-card,.sector-card,.financial-section,.analysts-section{border-radius:5px;border-color:#e1e7ee;box-shadow:0 2px 8px #20354a06}
+.main-card{padding:22px}
+.card-head h1{font-size:24px;color:#20344a}
+.eyebrow{color:#9a7b42;font-weight:700;font-size:10px}
+.quote-row strong{font-size:35px;color:#14283e}
+.quote-change{font-size:11px;color:#7e8b9b}
+.chart-toolbar{border-bottom-color:#e4e9ef}
+.chart-stats{background:#f8fafc}
+.chart-stats b{color:#32465c}
+.section-title h2,.section-heading h2{color:#20344a;font-weight:800}
+.section-title{padding-bottom:10px;border-bottom:1px solid #e8edf2}
+.section-title h2{font-size:13px;border-right:3px solid #c5a05d;padding-right:9px}
+.indices-section,.financial-section,.analysts-section{padding:20px;margin-top:15px}
+.indices-table{border-top:2px solid #20364d}
+.index-col{background:#fff}
+.index-col:nth-child(even){background:#fafbfd}
+.index-name b{color:#2b4057}
+.index-price{color:#162a40}
+.financial-section{background:#fff}
+.financial-cards{gap:10px}
+.financial-card{border-radius:5px;border-top:3px solid #c5a05d;background:#fbfcfd;box-shadow:0 2px 7px #1b2e4308}
+.financial-card h3{color:#20364d}
+.financial-card>b{color:#172a40}
+.analyst-empty{background:#f8fafc;border-radius:5px;border-color:#d5dee8}
+.analyst-empty h3{color:#263d55}
+.bottom-grid{margin-top:15px}
+.news-card,.sector-card{padding:20px}
+.news-list a{align-items:center}
+.news-list h3{color:#2b4057;font-size:12px}
+.news-thumb{border-radius:4px}
+.sector-row{height:42px}
+.search-box{border-radius:5px}
+@media(max-width:900px){.container{padding-left:12px;padding-right:12px}.topbar-inner{padding:0 12px}.main-nav a{padding:0 10px}.portal-heading{padding:16px}.portal-heading h1{font-size:20px}}
+@media(max-width:600px){.topbar,.topbar-inner{height:66px}.topbar{border-bottom-width:3px}.brand strong{font-size:16px}.brand-mark{width:39px;height:39px}.portal-heading{align-items:flex-start;gap:10px;padding:13px}.portal-heading h1{font-size:17px}.portal-heading p{font-size:9px}.portal-date{padding-right:10px;min-width:90px}.portal-date b{font-size:10px}.quote-row strong{font-size:28px}.indices-section,.financial-section,.analysts-section{padding:13px}.main-card{padding:14px}}
