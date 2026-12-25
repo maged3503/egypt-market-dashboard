@@ -54,7 +54,7 @@ function renderMarketData(data) {
 function drawCloseChart(series) {
   const canvas = document.getElementById('closeChart');
   const empty = document.getElementById('chartEmpty');
-  if (!canvas || !series.length) {
+  if (!canvas || series.length < 2) {
     if (empty) empty.hidden = false;
     return;
   }
