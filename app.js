@@ -47,7 +47,7 @@ function renderMarketData(data) {
     return `<div class="index-col"><div class="index-name"><b>${label}</b><span class="${direction}">${change}</span></div><div class="index-price">${formatPrice(item.close)}</div><div class="index-meta"><span>إغلاق ${item.date || sessionDate}</span><span>${item.currency || 'نقطة'}</span></div></div>`;
   }).join('');
 
-  sourceStatus.textContent = sessionDate;
+  sourceStatus.textContent = sessionDate + ' · ' + (data.source || 'مصدر غير محدد');
   drawCloseChart(indices.EGX30?.series || []);
 }
 
@@ -108,6 +108,53 @@ async function loadMarketData() {
     console.error('Unable to load daily market closes:', error);
   }
 }
+
+
+function mountTradingViewWidgets() {
+  const ticker = document.getElementById('tvTickerTape');
+  if (ticker && !ticker.dataset.loaded) {
+    ticker.dataset.loaded = '1';
+    const config = {
+      symbols: [
+        { proName: 'EGX:COMI', title: 'CIB' },
+        { proName: 'EGX:TMGH', title: 'Talaat Moustafa' },
+        { proName: 'EGX:ETEL', title: 'Telecom Egypt' },
+        { proName: 'EGX:FWRY', title: 'Fawry' },
+        { proName: 'EGX:SWDY', title: 'Elsewedy' }
+      ],
+      showSymbolLogo: true, colorTheme: 'light', isTransparent: true,
+      displayMode: 'adaptive', locale: 'ar'
+    };
+    const script = document.createElement('script');
+    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+    script.async = true;
+    script.innerHTML = JSON.stringify(config);
+    ticker.appendChild(script);
+    setTimeout(() => ticker.querySelector('.widget-fallback')?.remove(), 12000);
+  }
+  const chart = document.getElementById('tvMainChart');
+  if (chart && !chart.dataset.loaded) {
+    chart.dataset.loaded = '1';
+    const container = document.createElement('div');
+    container.className = 'tradingview-widget-container';
+    container.style.height = '100%'; container.style.width = '100%';
+    const widget = document.createElement('div');
+    widget.className = 'tradingview-widget-container__widget';
+    widget.style.height = '100%'; widget.style.width = '100%';
+    container.appendChild(widget);
+    const script = document.createElement('script');
+    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+    script.async = true;
+    script.innerHTML = JSON.stringify({
+      autosize: true, symbol: 'EGX:COMI', interval: 'D', timezone: 'Africa/Cairo',
+      theme: 'light', style: '1', locale: 'ar', allow_symbol_change: true,
+      calendar: false, support_host: 'https://www.tradingview.com'
+    });
+    container.appendChild(script); chart.appendChild(container);
+    setTimeout(() => chart.querySelector('.widget-fallback')?.remove(), 12000);
+  }
+}
+mountTradingViewWidgets();
 
 loadMarketData();
 setInterval(loadMarketData, 5 * 60 * 1000);
