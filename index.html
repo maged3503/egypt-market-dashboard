@@ -14,7 +14,7 @@
     <div class="container topbar-inner">
       <div class="brand"><div class="brand-mark"><span>م</span></div><div><strong>مصر للأرقام</strong><small>المال والأعمال</small></div></div>
       <nav class="main-nav" aria-label="التنقل الرئيسي">
-        <a href="#" class="active">السوق المصرى</a><a href="#">أسواق الخليج</a><a href="#">أسواق العالم</a><a href="#">السلع والعملات</a><a href="#">تحليلات</a>
+        <a href="#market" class="active">السوق المصري</a><a href="#financial-indicators">المؤشرات المالية</a><a href="#analysts">المحللون</a><a href="#analysis">التحليلات</a>
       </nav>
       <div class="header-actions"><button class="icon-button" title="البحث" id="searchBtn">⌕</button><button class="icon-button" title="الإشعارات">♢</button><button class="subscribe">اشترك الآن</button></div>
     </div>
@@ -37,7 +37,7 @@
     <div class="breadcrumb"><a>الرئيسية</a><span>‹</span><a>السوق المصرى</a><span>‹</span><b>نظرة عامة</b></div>
     <div class="data-notice" role="status"><strong>الأسعار داخل الموقع:</strong> الإغلاقات من Yahoo Finance وتُحدّث يومياً بعد جلسة البورصة. قد يتأخر المصدر أو لا يوفر بعض رموز EGX؛ الخانات غير المتاحة ستظل فارغة بوضوح ولا تُستبدل بأرقام تقديرية.</div>
 
-    <section class="hero-grid">
+    <section class="hero-grid" id="market">
       <article class="main-card">
         <div class="card-head"><div><p class="eyebrow">المؤشر الرئيسى</p><h1>EGX30</h1></div><button class="outline-button">★ إضافة للمفضلة</button></div>
         <div class="quote-row"><div><strong>إغلاقات آخر جلسة</strong><span class="quote-change">أسعار إغلاق يومية — قد تتأخر</span></div><div class="market-open"><span class="live-dot demo-dot"></span>آخر جلسة مكتملة</div></div>
@@ -64,7 +64,11 @@
       <div class="indices-table" id="indicesTable"></div>
     </section>
 
-    <section class="bottom-grid">
+    <section class="financial-section" id="financial-indicators"><div class="section-heading"><div><p class="eyebrow">بيانات آخر جلسة متاحة</p><h2>المؤشرات المالية</h2><p class="section-description">قيم الإغلاق ونسب التغير من ملف بيانات السوق الحالي؛ قد تكون غير متاحة أو متأخرة حسب المصدر.</p></div></div><div class="financial-cards"><article class="financial-card"><span>المؤشر الرئيسي</span><h3>EGX30</h3><b id="financial-egx30">—</b><small id="financial-egx30-change">بانتظار البيانات</small></article><article class="financial-card"><span>مؤشر الشركات الصغيرة والمتوسطة</span><h3>EGX70</h3><b id="financial-egx70">—</b><small id="financial-egx70-change">بانتظار البيانات</small></article><article class="financial-card"><span>المؤشر الأوسع</span><h3>EGX100</h3><b id="financial-egx100">—</b><small id="financial-egx100-change">بانتظار البيانات</small></article><article class="financial-card"><span>مؤشر EGX30 Capped</span><h3>EGX30 Capped</h3><b id="financial-capped">—</b><small id="financial-capped-change">بانتظار البيانات</small></article></div><div class="data-source-note">المصدر الحالي: Yahoo Finance. هذه إغلاقات يومية وليست أسعارًا لحظية. لا تُعرض قيمة تقديرية عند غياب البيانات.</div></section>
+
+    <section class="analysts-section" id="analysts"><div class="section-heading"><div><p class="eyebrow">آراء وتحليلات السوق</p><h2>المحللون</h2><p class="section-description">مساحة مخصصة لملفات المحللين وتقاريرهم وتوصياتهم المنشورة.</p></div></div><div class="analyst-empty"><div class="analyst-icon">✦</div><h3>قسم المحللين جاهز لاستقبال المحتوى</h3><p>لم تتم إضافة أسماء محللين أو تقارير أو توصيات حتى الآن. سنعرض هنا المحتوى الموثق مع اسم المحلل وتاريخ النشر والمصدر، دون إنشاء توصيات افتراضية.</p></div></section>
+
+    <section class="bottom-grid" id="analysis">
       <article class="news-card"><div class="section-title"><h2>مصادر متابعة السوق</h2></div><div class="news-list">
         <a href="https://www.egx.com.eg/ar/prices.aspx" target="_blank" rel="noopener noreferrer"><span class="news-thumb gold">EGX</span><div><small>المصدر الرسمي للأسعار</small><h3>البورصة المصرية — الأسعار</h3></div></a>
         <a href="https://www.tradingview.com/markets/stocks-egypt/" target="_blank" rel="noopener noreferrer"><span class="news-thumb navy">TV</span><div><small>بيانات ورسوم بيانية</small><h3>TradingView — أسهم مصر</h3></div></a>
