@@ -1,0 +1,43 @@
+name: Update daily EGX closes
+
+on:
+  schedule:
+    - cron: "30 15 * * 0-4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  update:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Update last completed daily closes
+        run: node scripts/update-market-data.mjs
+      - name: Commit updated market data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market-data.json
+          if git diff --cached --quiet; then
+            echo "Daily closes did not change."
+          else
+            git commit -m "Update daily EGX closing prices"
+            git push
+          fi
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy website with updated closes
+        id: deployment
+        uses: actions/deploy-pages@v4

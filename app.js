@@ -1,83 +1,122 @@
-const stocks = [
-  ['التجاري الدولي', 'COMI', 'https://www.tradingview.com/symbols/EGX-COMI/'],
-  ['طلعت مصطفى', 'TMGH', 'https://www.tradingview.com/symbols/EGX-TMGH/'],
-  ['المصرية للاتصالات', 'ETEL', 'https://www.tradingview.com/symbols/EGX-ETEL/'],
-  ['فاروس المالية', 'FARE', 'https://www.tradingview.com/symbols/EGX-FARE/'],
-  ['السويدى إلكتر', 'SWDY', 'https://www.tradingview.com/symbols/EGX-SWDY/']
-];
-const unavailable = stocks.map(stock =>
-  `<a class="stock-source-row" href="${stock[2]}" target="_blank" rel="noopener noreferrer"><div class="stock-logo">${stock[1]}</div><div class="mover-name"><b>${stock[0]}</b><span>${stock[1]}</span></div><div class="mover-price"><b>السعر الحى</b><span class="up">فتح TradingView</span></div></a>`
-).join('');
-
-const marketSources = {
-  tradingview: {
-    name: 'TradingView',
-    link: 'https://www.tradingview.com/symbols/EGX-EGX30/',
-    url: 'https://s.tradingview.com/widgetembed/?frameElementId=marketSourceFrame&symbol=EGX%3AEGX30&interval=D&hidesidetoolbar=0&symboledit=1&saveimage=1&toolbarbg=f1f3f6&studies=%5B%5D&theme=light&style=1&timezone=Africa%2FCairo&locale=ar&allow_symbol_change=1'
-  },
-  investing: {
-    name: 'Investing',
-    link: 'https://www.investing.com/indices/egypt-egx30',
-    url: 'https://www.investing.com/indices/egypt-egx30'
-  },
-  mubasher: {
-    name: 'مباشر',
-    link: 'https://www.mubasher.info/markets/EGX',
-    url: 'https://www.mubasher.info/markets/EGX'
-  },
-  mist: {
-    name: 'MIST',
-    link: 'https://mist.eg/',
-    url: 'https://mist.eg/'
-  }
+const stockOrder = ['COMI', 'TMGH', 'ETEL', 'FWRY', 'SWDY'];
+const stockNames = {
+  COMI: 'البنك التجاري الدولي',
+  TMGH: 'مجموعة طلعت مصطفى',
+  ETEL: 'المصرية للاتصالات',
+  FWRY: 'فوري',
+  SWDY: 'السويدي إليكتريك'
 };
 
-const marketFrame = document.getElementById('marketSourceFrame');
-const sourceName = document.getElementById('sourceName');
 const sourceStatus = document.getElementById('sourceStatus');
-const sourceLink = document.getElementById('sourceLink');
 
-function showMarketSource(key) {
-  const source = marketSources[key];
-  sourceName.textContent = source.name;
-  sourceStatus.textContent = 'جارٍ التحميل';
-  sourceLink.href = source.link;
-  document.getElementById('openSource').onclick = () => window.open(source.link, '_blank', 'noopener,noreferrer');
-  marketFrame.src = source.url;
+const formatPrice = value => Number(value).toLocaleString('en-US', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+const unavailable = '<div class="unavailable">لا توجد بيانات إغلاق محفوظة بعد. ستظهر الأسعار بعد نجاح التحديث اليومي.</div>';
 
-  window.clearTimeout(showMarketSource.timer);
-  showMarketSource.timer = window.setTimeout(() => {
-    sourceStatus.textContent = 'يستخدم التحديث من المصدر';
-  }, 8000);
+function renderMarketData(data) {
+  const stocks = data.stocks || {};
+  const indices = data.indices || {};
+  const sessionDate = data.sessionDate || 'غير متاح';
+  document.getElementById('ticker-session-date').textContent = `إغلاق ${sessionDate}`;
+
+  [['EGX30', 'ticker-egx30'], ['EGX70', 'ticker-egx70'], ['EGX100', 'ticker-egx100']].forEach(([code, id]) => {
+    const item = indices[code];
+    document.getElementById(id).textContent = item?.close == null ? '—' : formatPrice(item.close);
+  });
+
+  document.getElementById('moverList').innerHTML = stockOrder.map(code => {
+    const item = stocks[code];
+    if (!item || item.close == null) {
+      return `<div class="stock-source-row"><div class="stock-logo">${code}</div><div class="mover-name"><b>${stockNames[code]}</b><span>${code}</span></div><div class="mover-price"><b>—</b><span>غير متاح</span></div></div>`;
+    }
+    const change = item.changePct == null ? '—' : `${item.changePct > 0 ? '+' : ''}${item.changePct.toFixed(2)}%`;
+    const direction = item.changePct > 0 ? 'up' : item.changePct < 0 ? 'down' : '';
+    return `<div class="stock-source-row"><div class="stock-logo">${code}</div><div class="mover-name"><b>${stockNames[code]}</b><span>${code} · ${item.date || sessionDate}</span></div><div class="mover-price"><b>${formatPrice(item.close)} ${item.currency || 'EGP'}</b><span class="${direction}">${change}</span></div></div>`;
+  }).join('');
+
+  const indexLabels = [['EGX30', 'EGX30'], ['EGX70', 'EGX70'], ['EGX100', 'EGX100'], ['EGX30CAPPED', 'EGX30 Capped']];
+  document.getElementById('indicesTable').innerHTML = indexLabels.map(([code, label]) => {
+    const item = indices[code];
+    if (!item || item.close == null) {
+      return `<div class="index-col"><div class="index-name"><b>${label}</b></div><div class="index-price">—</div><div class="index-meta"><span>غير متاح من المصدر</span></div></div>`;
+    }
+    const direction = item.changePct > 0 ? 'up' : item.changePct < 0 ? 'down' : '';
+    const change = item.changePct == null ? '—' : `${item.changePct > 0 ? '+' : ''}${item.changePct.toFixed(2)}%`;
+    return `<div class="index-col"><div class="index-name"><b>${label}</b><span class="${direction}">${change}</span></div><div class="index-price">${formatPrice(item.close)}</div><div class="index-meta"><span>إغلاق ${item.date || sessionDate}</span><span>${item.currency || 'نقطة'}</span></div></div>`;
+  }).join('');
+
+  sourceStatus.textContent = sessionDate;
+  drawCloseChart(indices.EGX30?.series || []);
 }
 
-document.querySelectorAll('.source-tabs button').forEach(button => {
-  button.addEventListener('click', () => {
-    document.querySelectorAll('.source-tabs button').forEach(item => item.classList.remove('active'));
-    button.classList.add('active');
-    showMarketSource(button.dataset.source);
+function drawCloseChart(series) {
+  const canvas = document.getElementById('closeChart');
+  const empty = document.getElementById('chartEmpty');
+  if (!canvas || !series.length) {
+    if (empty) empty.hidden = false;
+    return;
+  }
+  empty.hidden = true;
+  const ratio = window.devicePixelRatio || 1;
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  const context = canvas.getContext('2d');
+  context.scale(ratio, ratio);
+  context.clearRect(0, 0, width, height);
+  const values = series.map(point => point.close);
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  const spread = high - low || Math.max(Math.abs(high) * 0.01, 1);
+  const chartLow = low - spread * 0.12;
+  const chartHigh = high + spread * 0.12;
+  const xStep = (width - 32) / Math.max(series.length - 1, 1);
+  const yFor = value => height - 24 - ((value - chartLow) / (chartHigh - chartLow)) * (height - 48);
+
+  context.strokeStyle = '#edf1f5';
+  context.lineWidth = 1;
+  for (let row = 0; row < 4; row++) {
+    const y = 12 + row * ((height - 36) / 3);
+    context.beginPath();
+    context.moveTo(8, y);
+    context.lineTo(width - 8, y);
+    context.stroke();
+  }
+  context.beginPath();
+  series.forEach((point, index) => {
+    const x = 16 + index * xStep;
+    if (index === 0) context.moveTo(x, yFor(point.close));
+    else context.lineTo(x, yFor(point.close));
   });
+  context.strokeStyle = '#169b75';
+  context.lineWidth = 2;
+  context.stroke();
+}
+
+async function loadMarketData() {
+  try {
+    const response = await fetch(`market-data.json?updated=${Date.now()}`, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    renderMarketData(await response.json());
+  } catch (error) {
+    document.getElementById('moverList').innerHTML = unavailable;
+    document.getElementById('indicesTable').innerHTML = unavailable;
+    sourceStatus.textContent = 'تعذر تحميل بيانات الإغلاق';
+    console.error('Unable to load daily market closes:', error);
+  }
+}
+
+loadMarketData();
+setInterval(loadMarketData, 5 * 60 * 1000);
+window.addEventListener('resize', () => {
+  fetch(`market-data.json?updated=${Date.now()}`, { cache: 'no-store' })
+    .then(response => response.ok ? response.json() : null)
+    .then(data => { if (data?.indices?.EGX30?.series) drawCloseChart(data.indices.EGX30.series); })
+    .catch(error => console.error('Unable to redraw daily close chart:', error));
 });
-
-marketFrame.addEventListener('load', () => {
-  sourceStatus.textContent = 'تم محاولة تحميل المصدر';
-});
-
-showMarketSource('tradingview');
-setInterval(() => showMarketSource(document.querySelector('.source-tabs button.active').dataset.source), 5 * 60 * 1000);
-
-document.querySelectorAll('.tradingview-widget-container').forEach(container => {
-  const fallback = container.querySelector('.widget-fallback');
-  const updateFallback = () => { fallback.hidden = Boolean(container.querySelector('iframe')); };
-  new MutationObserver(updateFallback).observe(container, {childList: true, subtree: true});
-  updateFallback();
-});
-
-document.getElementById('moverList').innerHTML = unavailable;
-document.getElementById('indicesTable').innerHTML = ['EGX30', 'EGX70', 'EGX100', 'EGX30 Capped'].map(name =>
-  `<div class="index-col"><div class="index-name"><b>${name}</b></div><div class="index-price">—</div><div class="index-meta"><span>بانتظار بيانات TradingView</span></div></div>`
-).join('');
-document.getElementById('sectorList').innerHTML = unavailable;
 
 const modal=document.getElementById('searchModal');
 document.getElementById('searchBtn').onclick=()=>{modal.classList.add('open');document.getElementById('searchInput').focus()};

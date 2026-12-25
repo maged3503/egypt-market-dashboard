@@ -24,26 +24,26 @@
     <div class="container strip-inner">
       <div class="market-status"><span class="live-dot demo-dot"></span><b>البورصة المصرية</b><span>بيانات توضيحية</span></div>
       <div class="ticker live-source-ticker">
-        <a href="https://www.tradingview.com/symbols/EGX-EGX30/" target="_blank" rel="noopener noreferrer"><span>EGX30</span><b>فتح الأسعار</b></a>
-        <a href="https://www.tradingview.com/symbols/EGX-EGX70/" target="_blank" rel="noopener noreferrer"><span>EGX70</span><b>فتح الأسعار</b></a>
-        <a href="https://www.tradingview.com/symbols/EGX-EGX100/" target="_blank" rel="noopener noreferrer"><span>EGX100</span><b>فتح الأسعار</b></a>
-        <a href="https://www.mubasher.info/markets/EGX" target="_blank" rel="noopener noreferrer"><span>مباشر مصر</span><b>فتح السوق</b></a>
+        <div><span>EGX30</span><b id="ticker-egx30">—</b></div>
+        <div><span>EGX70</span><b id="ticker-egx70">—</b></div>
+        <div><span>EGX100</span><b id="ticker-egx100">—</b></div>
+        <div><span id="ticker-session-date">إغلاق الجلسة السابقة</span><b>بيانات يومية</b></div>
       </div>
-      <div class="date-box"><span>المصدر الرسمي للأسعار</span><b><a href="https://www.egx.com.eg/ar/prices.aspx" target="_blank" rel="noopener noreferrer">أسعار البورصة المصرية ↗</a></b></div>
+      <div class="date-box"><span>مصدر الإغلاقات اليومية</span><b>Yahoo Finance · آخر إغلاق</b></div>
     </div>
   </div>
 
   <main class="container page">
     <div class="breadcrumb"><a>الرئيسية</a><span>‹</span><a>السوق المصرى</a><span>‹</span><b>نظرة عامة</b></div>
-    <div class="data-notice" role="status"><strong>مصادر الأسعار:</strong> اختر TradingView أو Investing أو مباشر أو MIST. قد تكون البيانات متأخرة حسب سياسة كل مصدر، ويمكن فتحها مباشرة من زر فتح المصدر.</div>
+    <div class="data-notice" role="status"><strong>الأسعار داخل الموقع:</strong> الإغلاقات من Yahoo Finance وتُحدّث يومياً بعد جلسة البورصة. قد يتأخر المصدر أو لا يوفر بعض رموز EGX؛ الخانات غير المتاحة ستظل فارغة بوضوح ولا تُستبدل بأرقام تقديرية.</div>
 
     <section class="hero-grid">
       <article class="main-card">
         <div class="card-head"><div><p class="eyebrow">المؤشر الرئيسى</p><h1>EGX30</h1></div><button class="outline-button">★ إضافة للمفضلة</button></div>
-        <div class="quote-row"><div><strong>أسعار السوق المصرى</strong><span class="quote-change">يتم التحميل من المصدر المختار</span></div><div class="market-open"><span class="live-dot"></span>تحديث كل 5 دقائق</div></div>
-        <div class="chart-toolbar"><div class="source-tabs" aria-label="مصادر الأسعار"><button class="active" data-source="tradingview">TradingView</button><button data-source="investing">Investing</button><button data-source="mubasher">مباشر</button><button data-source="mist">MIST</button></div><div class="chart-tools"><button id="openSource" title="فتح المصدر">⛶</button></div></div>
-        <div class="chart-wrap"><iframe id="marketSourceFrame" class="market-source-frame" title="بيانات سوق الأسهم المصرية" loading="eager"></iframe></div>
-        <div class="chart-stats"><div><span>المصدر الحالي</span><b id="sourceName">TradingView</b></div><div><span>حالة البيانات</span><b id="sourceStatus">جارٍ التحميل</b></div><div><span>التحديث</span><b>كل 5 دقائق</b></div><div><span>الصفحة الكاملة</span><b><a id="sourceLink" href="https://www.tradingview.com/symbols/EGX-EGX30/" target="_blank" rel="noopener noreferrer">فتح ↗</a></b></div></div>
+        <div class="quote-row"><div><strong>إغلاقات آخر جلسة</strong><span class="quote-change">أسعار إغلاق يومية — قد تتأخر</span></div><div class="market-open"><span class="live-dot demo-dot"></span>آخر جلسة مكتملة</div></div>
+        <div class="chart-toolbar"><div class="source-tabs"><span>إغلاقات EGX30 لآخر الجلسات</span></div><div class="chart-tools"><span>Yahoo Finance</span></div></div>
+        <div class="chart-wrap"><canvas id="closeChart" aria-label="رسم تاريخ إغلاقات EGX30"></canvas><div id="chartEmpty" class="chart-empty">سيظهر الرسم بعد جلب بيانات الإغلاق اليومية.</div></div>
+        <div class="chart-stats"><div><span>مصدر الأسعار</span><b>Yahoo Finance</b></div><div><span>آخر جلسة</span><b id="sourceStatus">بانتظار البيانات</b></div><div><span>تحديث المصدر</span><b>يومياً</b></div><div><span>صفحة المؤشر</span><b><a href="https://finance.yahoo.com/quote/%5ECASE30/" target="_blank" rel="noopener noreferrer">فتح ↗</a></b></div></div>
       </article>
 
       <aside class="side-column">
@@ -53,14 +53,14 @@
           <div class="volume-grid"><div><span>قيمة التداول</span><b>غير متاحة</b></div><div><span>حجم التداول</span><b>غير متاح</b></div></div>
         </article>
         <article class="mini-card movers">
-          <div class="section-title"><h2>أسهم مصر</h2><a class="source-all-link" href="https://www.mubasher.info/markets/EGX" target="_blank" rel="noopener noreferrer">عرض الكل</a></div>
+          <div class="section-title"><h2>أسهم مصر · آخر إغلاق</h2><a class="source-all-link" href="https://www.mubasher.info/markets/EGX" target="_blank" rel="noopener noreferrer">المصدر</a></div>
           <div id="moverList" class="mover-list"></div>
         </article>
       </aside>
     </section>
 
     <section class="indices-section">
-      <div class="section-heading"><div><p class="eyebrow">مؤشرات البورصة</p><h2>أداء المؤشرات</h2></div></div>
+      <div class="section-heading"><div><p class="eyebrow">إغلاق آخر جلسة مكتملة</p><h2>أداء المؤشرات</h2></div></div>
       <div class="indices-table" id="indicesTable"></div>
     </section>
 
