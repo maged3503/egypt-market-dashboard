@@ -154,7 +154,38 @@ function mountTradingViewWidgets() {
     setTimeout(() => chart.querySelector('.widget-fallback')?.remove(), 12000);
   }
 }
+
+async function loadNewsTicker() {
+  const ticker = document.getElementById('newsTicker');
+  if (!ticker) return;
+  try {
+    const response = await fetch(`news.json?updated=${Date.now()}`, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    const items = Array.isArray(data.items) ? data.items : [];
+    if (!items.length) throw new Error('No news items');
+    ticker.innerHTML = items.slice(0, 20).map((item, index) => {
+      const link = document.createElement('a');
+      const safeUrl = new URL(item.url || 'https://foudalens.com/en/news', location.href);
+      if (!['https:', 'http:'].includes(safeUrl.protocol)) safeUrl.href = 'https://foudalens.com/en/news';
+      link.href = safeUrl.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = item.title || 'خبر سوق جديد';
+      const separator = document.createElement('span');
+      separator.textContent = '◆';
+      return link.outerHTML + (index < Math.min(items.length, 20) - 1 ? separator.outerHTML : '');
+    }).join('');
+    ticker.title = 'آخر تحديث: ' + (data.updatedAt || 'غير محدد') + ' · المصدر: ' + (data.source || 'FoudaLens');
+  } catch (error) {
+    ticker.innerHTML = '<a href="https://foudalens.com/en/news" target="_blank" rel="noopener noreferrer">تعذر تحميل شريط الأخبار آليًا — افتح صفحة أخبار البورصة المصرية</a>';
+    console.error('Unable to load news feed:', error);
+  }
+}
+
 mountTradingViewWidgets();
+loadNewsTicker();
+setInterval(loadNewsTicker, 10 * 60 * 1000);
 
 loadMarketData();
 setInterval(loadMarketData, 5 * 60 * 1000);
