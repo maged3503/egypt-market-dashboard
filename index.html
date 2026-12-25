@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مصر للأرقام | السوق المصرى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><div class="brand-mark"><span>م</span></div><div><strong>مصر للأرقام</strong><small>المال والأعمال</small></div></div>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#" class="active">السوق المصرى</a><a href="#">أسواق الخليج</a><a href="#">أسواق العالم</a><a href="#">السلع والعملات</a><a href="#">تحليلات</a>
+      </nav>
+      <div class="header-actions"><button class="icon-button" title="البحث" id="searchBtn">⌕</button><button class="icon-button" title="الإشعارات">♢</button><button class="subscribe">اشترك الآن</button></div>
+    </div>
+  </header>
+
+  <div class="market-strip">
+    <div class="container strip-inner">
+      <div class="market-status"><span class="live-dot demo-dot"></span><b>البورصة المصرية</b><span>بيانات توضيحية</span></div>
+      <div class="ticker live-source-ticker">
+        <a href="https://www.tradingview.com/symbols/EGX-EGX30/" target="_blank" rel="noopener noreferrer"><span>EGX30</span><b>فتح الأسعار</b></a>
+        <a href="https://www.tradingview.com/symbols/EGX-EGX70/" target="_blank" rel="noopener noreferrer"><span>EGX70</span><b>فتح الأسعار</b></a>
+        <a href="https://www.tradingview.com/symbols/EGX-EGX100/" target="_blank" rel="noopener noreferrer"><span>EGX100</span><b>فتح الأسعار</b></a>
+        <a href="https://www.mubasher.info/markets/EGX" target="_blank" rel="noopener noreferrer"><span>مباشر مصر</span><b>فتح السوق</b></a>
+      </div>
+      <div class="date-box"><span>المصدر الرسمي للأسعار</span><b><a href="https://www.egx.com.eg/ar/prices.aspx" target="_blank" rel="noopener noreferrer">أسعار البورصة المصرية ↗</a></b></div>
+    </div>
+  </div>
+
+  <main class="container page">
+    <div class="breadcrumb"><a>الرئيسية</a><span>‹</span><a>السوق المصرى</a><span>‹</span><b>نظرة عامة</b></div>
+    <div class="data-notice" role="status"><strong>مصادر الأسعار:</strong> اختر TradingView أو Investing أو مباشر أو MIST. قد تكون البيانات متأخرة حسب سياسة كل مصدر، ويمكن فتحها مباشرة من زر فتح المصدر.</div>
+
+    <section class="hero-grid">
+      <article class="main-card">
+        <div class="card-head"><div><p class="eyebrow">المؤشر الرئيسى</p><h1>EGX30</h1></div><button class="outline-button">★ إضافة للمفضلة</button></div>
+        <div class="quote-row"><div><strong>أسعار السوق المصرى</strong><span class="quote-change">يتم التحميل من المصدر المختار</span></div><div class="market-open"><span class="live-dot"></span>تحديث كل 5 دقائق</div></div>
+        <div class="chart-toolbar"><div class="source-tabs" aria-label="مصادر الأسعار"><button class="active" data-source="tradingview">TradingView</button><button data-source="investing">Investing</button><button data-source="mubasher">مباشر</button><button data-source="mist">MIST</button></div><div class="chart-tools"><button id="openSource" title="فتح المصدر">⛶</button></div></div>
+        <div class="chart-wrap"><iframe id="marketSourceFrame" class="market-source-frame" title="بيانات سوق الأسهم المصرية" loading="eager"></iframe></div>
+        <div class="chart-stats"><div><span>المصدر الحالي</span><b id="sourceName">TradingView</b></div><div><span>حالة البيانات</span><b id="sourceStatus">جارٍ التحميل</b></div><div><span>التحديث</span><b>كل 5 دقائق</b></div><div><span>الصفحة الكاملة</span><b><a id="sourceLink" href="https://www.tradingview.com/symbols/EGX-EGX30/" target="_blank" rel="noopener noreferrer">فتح ↗</a></b></div></div>
+      </article>
+
+      <aside class="side-column">
+        <article class="mini-card market-summary">
+          <div class="section-title"><h2>ملخص السوق</h2><span>اليوم</span></div>
+          <div class="summary-ring"><div class="ring ring-empty"><span>—</span><small>غير متاح</small></div><div class="summary-list"><div><i class="green"></i><span>الرابحون</span><b>—</b></div><div><i class="red"></i><span>الخاسرون</span><b>—</b></div><div><i class="gray"></i><span>بدون تغير</span><b>—</b></div></div></div>
+          <div class="volume-grid"><div><span>قيمة التداول</span><b>غير متاحة</b></div><div><span>حجم التداول</span><b>غير متاح</b></div></div>
+        </article>
+        <article class="mini-card movers">
+          <div class="section-title"><h2>أسهم مصر</h2><a class="source-all-link" href="https://www.mubasher.info/markets/EGX" target="_blank" rel="noopener noreferrer">عرض الكل</a></div>
+          <div id="moverList" class="mover-list"></div>
+        </article>
+      </aside>
+    </section>
+
+    <section class="indices-section">
+      <div class="section-heading"><div><p class="eyebrow">مؤشرات البورصة</p><h2>أداء المؤشرات</h2></div></div>
+      <div class="indices-table" id="indicesTable"></div>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="news-card"><div class="section-title"><h2>مصادر متابعة السوق</h2></div><div class="news-list">
+        <a href="https://www.egx.com.eg/ar/prices.aspx" target="_blank" rel="noopener noreferrer"><span class="news-thumb gold">EGX</span><div><small>المصدر الرسمي للأسعار</small><h3>البورصة المصرية — الأسعار</h3></div></a>
+        <a href="https://www.tradingview.com/markets/stocks-egypt/" target="_blank" rel="noopener noreferrer"><span class="news-thumb navy">TV</span><div><small>بيانات ورسوم بيانية</small><h3>TradingView — أسهم مصر</h3></div></a>
+        <a href="https://www.investing.com/equities/egypt" target="_blank" rel="noopener noreferrer"><span class="news-thumb greenbg">INV</span><div><small>أخبار وأسواق</small><h3>Investing.com — السوق المصري</h3></div></a>
+      </div></article>
+      <article class="sector-card"><div class="section-title"><h2>أداء القطاعات</h2><span>اليوم</span></div><div class="sector-list" id="sectorList"></div></article>
+    </section>
+  </main>
+
+  <div class="search-modal" id="searchModal"><div class="search-box"><span>⌕</span><input id="searchInput" placeholder="ابحث عن سهم أو مؤشر"><button id="closeSearch">إغلاق</button></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
