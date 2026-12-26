@@ -70,24 +70,36 @@ function renderMarketTicker(stocks, indices) {
     return;
   }
 
-  quotes.forEach(({ code, name, item }) => {
-    const quote = document.createElement('div');
-    quote.className = 'ticker-quote';
-    const label = document.createElement('span');
-    label.textContent = name;
-    const price = document.createElement('b');
-    price.textContent = formatPrice(item.close);
-    const change = document.createElement('em');
-    if (Number.isFinite(item.changePct)) {
-      change.textContent = `${item.changePct > 0 ? '+' : ''}${item.changePct.toFixed(2)}%`;
-      change.className = item.changePct > 0 ? 'up' : item.changePct < 0 ? 'down' : '';
-    } else {
-      change.textContent = 'التغير غير متاح';
-    }
-    quote.title = `${code} · ${item.date || 'تاريخ الإغلاق غير متاح'}`;
-    quote.append(label, price, change);
-    ticker.append(quote);
-  });
+  const track = document.createElement('div');
+  track.className = 'ticker-marquee';
+  const makeGroup = () => {
+    const group = document.createElement('div');
+    group.className = 'ticker-group';
+    quotes.forEach(({ code, name, item }) => {
+      const quote = document.createElement('div');
+      quote.className = 'ticker-quote';
+      const label = document.createElement('span');
+      label.textContent = name;
+      const price = document.createElement('b');
+      price.textContent = formatPrice(item.close);
+      const change = document.createElement('em');
+      if (Number.isFinite(item.changePct)) {
+        change.textContent = `${item.changePct > 0 ? '+' : ''}${item.changePct.toFixed(2)}%`;
+        change.className = item.changePct > 0 ? 'up' : item.changePct < 0 ? 'down' : '';
+      } else {
+        change.textContent = 'التغير غير متاح';
+      }
+      quote.title = `${code} · ${item.date || 'تاريخ الإغلاق غير متاح'}`;
+      quote.append(label, price, change);
+      group.append(quote);
+    });
+    return group;
+  };
+  track.append(makeGroup());
+  const repeatedGroup = makeGroup();
+  repeatedGroup.setAttribute('aria-hidden', 'true');
+  track.append(repeatedGroup);
+  ticker.append(track);
 }
 
 function renderMarketSummary(stocks) {

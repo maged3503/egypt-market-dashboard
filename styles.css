@@ -87,8 +87,11 @@ body{background:#f1f4f7;color:#1c2b3c;font-family:'Cairo','Noto Sans Arabic',san
 
 .strip-inner{gap:12px;overflow:hidden}
 .market-status{flex:0 0 165px;width:auto}
-.ticker-market{flex:1;min-width:0;gap:0;margin:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#c5a05d #edf1f5}
-.ticker-market>div:nth-child(n){display:flex}
+.ticker-market{flex:1;min-width:0;gap:0;margin:0;overflow:hidden}
+.ticker-marquee{display:flex;width:max-content;direction:ltr;animation:ticker-scroll 42s linear infinite}
+.ticker-market:hover .ticker-marquee{animation-play-state:paused}
+.ticker-group{display:flex;flex:0 0 auto;direction:rtl}
+.ticker-market .ticker-group>.ticker-quote:nth-child(n){display:flex}
 .ticker-market .ticker-quote{flex:0 0 auto;gap:7px;padding:0 12px;border-left:1px solid #e3e8ef;white-space:nowrap}
 .ticker-market .ticker-quote span{max-width:112px;overflow:hidden;text-overflow:ellipsis;color:#536174;font-size:10px}
 .ticker-market .ticker-quote b{color:#20344a;font-size:12px}
@@ -99,8 +102,9 @@ body{background:#f1f4f7;color:#1c2b3c;font-family:'Cairo','Noto Sans Arabic',san
 .ring{background:#dfe5ec}
 .summary-ring .ring{flex:0 0 112px}
 .unavailable{line-height:1.8}
-.headline-track{direction:rtl;animation-name:headline-scroll-rtl}
+.headline-track{direction:rtl;animation-name:headline-scroll-rtl;animation-duration:100s}
 @keyframes headline-scroll-rtl{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+@keyframes ticker-scroll{to{transform:translateX(-50%)}}
 @media(max-width:900px){.market-status{display:none}.ticker-market{margin:0}.date-box{min-width:100px}}
 @media(max-width:600px){.market-strip,.strip-inner{height:58px}.strip-inner{gap:6px}.ticker-market{flex:1}.ticker-market .ticker-quote{gap:5px;padding:0 8px}.ticker-market .ticker-quote span{max-width:85px;font-size:9px}.ticker-market .ticker-quote b{font-size:11px}.ticker-market .ticker-quote em{font-size:9px}.date-box{min-width:82px;max-width:90px}.date-box span{font-size:8px}.date-box b{font-size:9px}.ticker-loading{font-size:10px}}
 @media(max-width:700px){.tv-ticker{min-width:180px}.headline-ribbon>strong{padding:0 10px;font-size:9px}.headline-track{gap:14px}.headline-track a{font-size:10px}}
