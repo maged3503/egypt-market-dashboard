@@ -107,4 +107,14 @@ body{background:#f1f4f7;color:#1c2b3c;font-family:'Cairo','Noto Sans Arabic',san
 @keyframes ticker-scroll{to{transform:translateX(-50%)}}
 @media(max-width:900px){.market-status{display:none}.ticker-market{margin:0}.date-box{min-width:100px}}
 @media(max-width:600px){.market-strip,.strip-inner{height:58px}.strip-inner{gap:6px}.ticker-market{flex:1}.ticker-market .ticker-quote{gap:5px;padding:0 8px}.ticker-market .ticker-quote span{max-width:85px;font-size:9px}.ticker-market .ticker-quote b{font-size:11px}.ticker-market .ticker-quote em{font-size:9px}.date-box{min-width:82px;max-width:90px}.date-box span{font-size:8px}.date-box b{font-size:9px}.ticker-loading{font-size:10px}}
+
+.stock-source-row,.board-stock,.watch-item{appearance:none;-webkit-appearance:none;width:100%;font:inherit;color:inherit;text-align:right;background:#fff;cursor:pointer;transition:background .15s,border-color .15s}
+.stock-source-row{border:0;border-bottom:1px solid #f1f3f6}
+.stock-source-row:hover,.stock-source-row[aria-pressed=true],.board-stock:hover,.board-stock[aria-pressed=true],.watch-item:hover,.watch-item[aria-pressed=true]{background:#f4f8fb;border-color:#c5a05d}
+.stock-source-row:focus-visible,.board-stock:focus-visible,.watch-item:focus-visible{outline:2px solid #c5a05d;outline-offset:2px}
+.board-stock{border:0;border-bottom:1px solid #edf1f5}
+.watch-item{display:block}
+.selected-stock-code{color:#8793a3;font-size:12px;font-weight:700}
+.chart-wrap canvas{display:block;direction:ltr}
+.chart-empty{pointer-events:none}
 @media(max-width:700px){.tv-ticker{min-width:180px}.headline-ribbon>strong{padding:0 10px;font-size:9px}.headline-track{gap:14px}.headline-track a{font-size:10px}}

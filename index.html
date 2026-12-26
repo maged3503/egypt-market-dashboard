@@ -31,15 +31,15 @@
 
   <main class="container page">
     <div class="breadcrumb"><a href="#market">الرئيسية</a><span>‹</span><a href="#financial-indicators">البورصة المصرية</a><span>‹</span><b>مؤشرات وأسواق المال</b></div>
-    <div class="portal-heading"><div><span class="portal-kicker">EGYPT FINANCIAL MARKETS</span><h1>أسواق المال المصرية</h1><p>متابعة المؤشرات والأسهم والتحليلات في مكان واحد</p></div><div class="portal-date"><span>بيانات السوق</span><b>آخر إغلاق متاح</b></div></div><div class="data-notice" role="status"><strong>الأسعار داخل الموقع:</strong> شريط الأسعار يعرض إغلاقات يومية من مصدر البيانات، والرسم البياني من TradingView؛ قد تكون الأسعار متأخرة. تاريخ ومصدر كل معلومة مهمان، ولا نعرض أرقامًا تقديرية.</div>
+    <div class="portal-heading"><div><span class="portal-kicker">EGYPT FINANCIAL MARKETS</span><h1>أسواق المال المصرية</h1><p>متابعة المؤشرات والأسهم والتحليلات في مكان واحد</p></div><div class="portal-date"><span>بيانات السوق</span><b>آخر إغلاق متاح</b></div></div><div class="data-notice" role="status"><strong>الأسعار داخل الموقع:</strong> شريط الأسعار والرسم البياني يعرضان إغلاقات يومية من Yahoo Finance وقد تكون متأخرة. تاريخ ومصدر كل معلومة مهمان، ولا نعرض أرقامًا تقديرية.</div>
 
     <section class="hero-grid" id="market">
       <article class="main-card">
-        <div class="card-head"><div><p class="eyebrow">المؤشر الرئيسى</p><h1>EGX30</h1></div><button class="outline-button">★ إضافة للمفضلة</button></div>
-        <div class="quote-row"><div><strong>إغلاقات آخر جلسة</strong><span class="quote-change">أسعار إغلاق يومية — قد تتأخر</span></div><div class="market-open"><span class="live-dot demo-dot"></span>آخر جلسة مكتملة</div></div>
-        <div class="chart-toolbar"><div class="source-tabs"><span>الرسم البياني لسهم CIB</span></div><div class="chart-tools"><span>TradingView</span></div></div>
-        <div class="chart-wrap"><div id="tvMainChart" class="tv-chart"><span class="widget-fallback">رسم بياني خارجي من TradingView — الأسعار قد تكون متأخرة حسب مزود البيانات</span></div></div>
-        <div class="chart-stats"><div><span>مصدر الرسم</span><b>TradingView</b></div><div><span>آخر إغلاق محفوظ</span><b id="sourceStatus">بانتظار البيانات</b></div><div><span>تحديث الأسعار</span><b>يومياً</b></div><div><span>بيانات المؤشر</span><b><a href="https://finance.yahoo.com/quote/%5ECASE30/" target="_blank" rel="noopener noreferrer">Yahoo Finance ↗</a></b></div></div>
+        <div class="card-head"><div><p class="eyebrow">السهم المحدد</p><h1 id="selectedStockName">اختر سهمًا</h1></div><span class="selected-stock-code" id="selectedStockCode"></span></div>
+        <div class="quote-row"><div><strong id="selectedStockPrice">—</strong><span id="selectedStockChange" class="quote-change">اضغط على أي سهم لعرض السعر والرسم</span></div><div class="market-open">آخر إغلاق <b id="selectedStockDate">—</b></div></div>
+        <div class="chart-toolbar"><div class="source-tabs"><span id="stockChartTitle">الرسم البياني للسهم</span></div><div class="chart-tools"><span>Yahoo Finance · يومي</span></div></div>
+        <div class="chart-wrap"><canvas id="stockChart" aria-label="الرسم البياني لسعر السهم"></canvas><div id="chartEmpty" class="chart-empty">اختر سهمًا لعرض الرسم البياني</div></div>
+        <div class="chart-stats"><div><span>مصدر البيانات</span><b>Yahoo Finance</b></div><div><span>آخر إغلاق</span><b id="sourceStatus">بانتظار البيانات</b></div><div><span>تاريخ البيانات</span><b id="selectedStockDateDetail">—</b></div><div><span>عدد الجلسات المعروضة</span><b id="selectedStockSessions">—</b></div></div>
       </article>
 
       <aside class="side-column">

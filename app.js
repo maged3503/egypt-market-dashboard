@@ -14,6 +14,8 @@ const indexNames = {
 };
 
 const sourceStatus = document.getElementById('sourceStatus');
+let currentMarketData = null;
+let selectedStockCode = null;
 
 const formatPrice = value => Number(value).toLocaleString('en-US', {
   minimumFractionDigits: 2,
@@ -22,6 +24,7 @@ const formatPrice = value => Number(value).toLocaleString('en-US', {
 const unavailable = '<div class="unavailable">لا توجد بيانات إغلاق محفوظة بعد. ستظهر الأسعار بعد نجاح التحديث اليومي.</div>';
 
 function renderMarketData(data) {
+  currentMarketData = data;
   const stocks = data.stocks || {};
   const indices = data.indices || {};
   const sessionDate = data.sessionDate || 'غير متاح';
@@ -37,11 +40,11 @@ function renderMarketData(data) {
   document.getElementById('moverList').innerHTML = stockOrder.map(code => {
     const item = stocks[code];
     if (!item || item.close == null) {
-      return `<div class="stock-source-row"><div class="stock-logo">${code}</div><div class="mover-name"><b>${stockNames[code]}</b><span>${code}</span></div><div class="mover-price"><b>—</b><span>غير متاح</span></div></div>`;
+      return `<button type="button" class="stock-source-row" data-stock="${code}" aria-pressed="false"><span class="stock-logo">${code}</span><span class="mover-name"><b>${stockNames[code]}</b><span>${code}</span></span><span class="mover-price"><b>—</b><span>غير متاح</span></span></button>`;
     }
     const change = item.changePct == null ? '—' : `${item.changePct > 0 ? '+' : ''}${item.changePct.toFixed(2)}%`;
     const direction = item.changePct > 0 ? 'up' : item.changePct < 0 ? 'down' : '';
-    return `<div class="stock-source-row"><div class="stock-logo">${code}</div><div class="mover-name"><b>${stockNames[code]}</b><span>${code} · ${item.date || sessionDate}</span></div><div class="mover-price"><b>${formatPrice(item.close)} ${item.currency || 'EGP'}</b><span class="${direction}">${change}</span></div></div>`;
+    return `<button type="button" class="stock-source-row" data-stock="${code}" aria-pressed="false"><span class="stock-logo">${code}</span><span class="mover-name"><b>${stockNames[code]}</b><span>${code} · ${item.date || sessionDate}</span></span><span class="mover-price"><b>${formatPrice(item.close)} ${item.currency || 'EGP'}</b><span class="${direction}">${change}</span></span></button>`;
   }).join('');
 
   document.getElementById('indicesTable').innerHTML = Object.entries(indexNames).map(([code, label]) => {
@@ -55,6 +58,10 @@ function renderMarketData(data) {
   }).join('');
 
   sourceStatus.textContent = sessionDate + ' · ' + (data.source || 'مصدر غير محدد');
+  const initialCode = selectedStockCode && stocks[selectedStockCode]?.close != null
+    ? selectedStockCode
+    : stockOrder.find(code => stocks[code]?.close != null);
+  if (initialCode) selectStock(initialCode);
 }
 
 function renderMarketTicker(stocks, indices) {
@@ -135,7 +142,7 @@ function renderDailyBoard(stocks) {
     ? items.map(({ code, item }) => {
       const change = `${item.changePct > 0 ? '+' : ''}${item.changePct.toFixed(2)}%`;
       const direction = item.changePct > 0 ? 'up' : item.changePct < 0 ? 'down' : '';
-      return `<div class="board-stock"><span class="ticker-code">${code}</span><span><b>${stockNames[code]}</b><small>${item.date || 'آخر إغلاق متاح'}</small></span><strong class="${direction}">${change}</strong></div>`;
+      return `<button type="button" class="board-stock" data-stock="${code}" aria-pressed="false"><span class="ticker-code">${code}</span><span><b>${stockNames[code]}</b><small>${item.date || 'آخر إغلاق متاح'}</small></span><strong class="${direction}">${change}</strong></button>`;
     }).join('')
     : `<p class="unavailable">${emptyMessage}</p>`;
   const byChange = [...available].sort((a, b) => b.item.changePct - a.item.changePct);
@@ -151,9 +158,132 @@ function renderDailyBoard(stocks) {
     ? available.map(({ code, item }) => {
       const change = `${item.changePct > 0 ? '+' : ''}${item.changePct.toFixed(2)}%`;
       const direction = item.changePct > 0 ? 'up' : item.changePct < 0 ? 'down' : '';
-      return `<div class="watch-item"><span>${stockNames[code]}</span><b>${code}</b><strong>${formatPrice(item.close)} ${item.currency || 'EGP'}</strong><small class="${direction}">${change} · ${item.date || 'آخر إغلاق'}</small></div>`;
+      return `<button type="button" class="watch-item" data-stock="${code}" aria-pressed="false"><span>${stockNames[code]}</span><b>${code}</b><strong>${formatPrice(item.close)} ${item.currency || 'EGP'}</strong><small class="${direction}">${change} · ${item.date || 'آخر إغلاق'}</small></button>`;
     }).join('')
     : '<p class="unavailable">لا توجد أسعار أسهم متاحة حاليًا.</p>';
+}
+
+function selectStock(code, { scroll = false } = {}) {
+  const item = currentMarketData?.stocks?.[code];
+  if (!item || !Number.isFinite(item.close)) return;
+
+  selectedStockCode = code;
+  const sessionDate = item.date || currentMarketData.sessionDate || 'غير متاح';
+  const change = Number.isFinite(item.changePct)
+    ? `${item.changePct > 0 ? '+' : ''}${item.changePct.toFixed(2)}%`
+    : 'نسبة التغير غير متاحة';
+  const direction = item.changePct > 0 ? 'up' : item.changePct < 0 ? 'down' : '';
+  const series = Array.isArray(item.series) ? item.series : [];
+
+  document.getElementById('selectedStockName').textContent = stockNames[code];
+  document.getElementById('selectedStockCode').textContent = code;
+  document.getElementById('selectedStockPrice').textContent = `${formatPrice(item.close)} ${item.currency || 'EGP'}`;
+  document.getElementById('selectedStockChange').textContent = change;
+  document.getElementById('selectedStockChange').className = `quote-change ${direction}`;
+  document.getElementById('selectedStockDate').textContent = sessionDate;
+  document.getElementById('selectedStockDateDetail').textContent = sessionDate;
+  document.getElementById('selectedStockSessions').textContent = String(series.length || 1);
+  document.getElementById('stockChartTitle').textContent = `${code} · إغلاقات آخر ${series.length || 1} جلسات`;
+  sourceStatus.textContent = `${sessionDate} · ${currentMarketData.source || 'مصدر غير محدد'}`;
+  document.querySelectorAll('[data-stock]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.stock === code));
+  });
+  drawStockChart(series.length ? series : [{ date: sessionDate, close: item.close }]);
+
+  if (scroll) {
+    document.querySelector('.main-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function drawStockChart(series) {
+  const canvas = document.getElementById('stockChart');
+  const empty = document.getElementById('chartEmpty');
+  const points = series.filter(point => Number.isFinite(point.close));
+  if (!points.length || !canvas.clientWidth || !canvas.clientHeight) {
+    empty.hidden = false;
+    empty.textContent = 'لا يتوفر سجل أسعار كافٍ لهذا السهم';
+    return;
+  }
+
+  empty.hidden = true;
+  const ratio = window.devicePixelRatio || 1;
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  const context = canvas.getContext('2d');
+  if (!context) return;
+  context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  context.clearRect(0, 0, width, height);
+
+  const padding = { top: 18, right: 18, bottom: 32, left: 74 };
+  const values = points.map(point => point.close);
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  const spread = high - low || Math.max(Math.abs(high) * 0.02, 1);
+  const chartLow = low - spread * 0.12;
+  const chartHigh = high + spread * 0.12;
+  const chartWidth = width - padding.left - padding.right;
+  const chartHeight = height - padding.top - padding.bottom;
+  const xFor = index => padding.left + index * chartWidth / Math.max(points.length - 1, 1);
+  const yFor = value => padding.top + (chartHigh - value) * chartHeight / (chartHigh - chartLow);
+
+  context.font = '10px Cairo, sans-serif';
+  context.textAlign = 'left';
+  context.textBaseline = 'middle';
+  context.lineWidth = 1;
+  for (let row = 0; row < 4; row++) {
+    const y = padding.top + row * chartHeight / 3;
+    const value = chartHigh - row * (chartHigh - chartLow) / 3;
+    context.strokeStyle = '#e8edf3';
+    context.beginPath();
+    context.moveTo(padding.left, y);
+    context.lineTo(width - padding.right, y);
+    context.stroke();
+    context.fillStyle = '#7b8798';
+    context.fillText(formatPrice(value), 4, y);
+  }
+
+  context.beginPath();
+  points.forEach((point, index) => {
+    const x = xFor(index);
+    const y = yFor(point.close);
+    if (index === 0) context.moveTo(x, y);
+    else context.lineTo(x, y);
+  });
+  const lineColor = values.at(-1) >= values[0] ? '#138665' : '#c94e58';
+  context.strokeStyle = lineColor;
+  context.lineWidth = 2.5;
+  context.stroke();
+
+  if (points.length > 1) {
+    context.lineTo(xFor(points.length - 1), height - padding.bottom);
+    context.lineTo(xFor(0), height - padding.bottom);
+    context.closePath();
+    const fill = context.createLinearGradient(0, padding.top, 0, height - padding.bottom);
+    fill.addColorStop(0, `${lineColor}30`);
+    fill.addColorStop(1, `${lineColor}00`);
+    context.fillStyle = fill;
+    context.fill();
+    context.beginPath();
+    points.forEach((point, index) => {
+      if (index === 0) context.moveTo(xFor(index), yFor(point.close));
+      else context.lineTo(xFor(index), yFor(point.close));
+    });
+    context.strokeStyle = lineColor;
+    context.lineWidth = 2.5;
+    context.stroke();
+  }
+
+  context.fillStyle = '#536174';
+  context.textAlign = 'left';
+  context.fillText(points[0].date || '', padding.left, height - 12);
+  context.textAlign = 'right';
+  context.fillText(points.at(-1).date || '', width - padding.right, height - 12);
+  context.beginPath();
+  context.arc(xFor(points.length - 1), yFor(values.at(-1)), 4, 0, Math.PI * 2);
+  context.fillStyle = lineColor;
+  context.fill();
 }
 
 function renderFinancialIndices(indices, sessionDate) {
@@ -195,47 +325,6 @@ async function loadMarketData() {
 }
 
 
-function mountTradingViewWidgets() {
-  const chart = document.getElementById('tvMainChart');
-  if (chart && !chart.dataset.loaded) {
-    chart.dataset.loaded = '1';
-    const fallback = chart.querySelector('.widget-fallback');
-    const observer = new MutationObserver(() => {
-      const frame = chart.querySelector('iframe');
-      if (frame) {
-        frame.addEventListener('load', () => fallback?.remove(), { once: true });
-        observer.disconnect();
-      }
-    });
-    observer.observe(chart, { childList: true, subtree: true });
-    const container = document.createElement('div');
-    container.className = 'tradingview-widget-container';
-    container.style.height = '100%'; container.style.width = '100%';
-    const widget = document.createElement('div');
-    widget.className = 'tradingview-widget-container__widget';
-    widget.style.height = '100%'; widget.style.width = '100%';
-    container.appendChild(widget);
-    const script = document.createElement('script');
-    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
-    script.async = true;
-    script.innerHTML = JSON.stringify({
-      autosize: true, symbol: 'EGX:COMI', interval: 'D', timezone: 'Africa/Cairo',
-      theme: 'light', style: '1', locale: 'ar', allow_symbol_change: true,
-      calendar: false, support_host: 'https://www.tradingview.com'
-    });
-    script.onerror = () => {
-      observer.disconnect();
-      if (fallback) fallback.textContent = 'تعذر تحميل الرسم البياني الخارجي حاليًا';
-    };
-    container.appendChild(script); chart.appendChild(container);
-    setTimeout(() => {
-      if (!chart.querySelector('iframe') && fallback) {
-        fallback.textContent = 'الرسم البياني غير متاح حاليًا من المصدر الخارجي';
-      }
-    }, 12000);
-  }
-}
-
 function hasArabic(text) {
   return /[\u0600-\u06ff]/.test(text);
 }
@@ -269,12 +358,21 @@ async function loadNewsTicker() {
   }
 }
 
-mountTradingViewWidgets();
 loadNewsTicker();
 setInterval(loadNewsTicker, 10 * 60 * 1000);
 
 loadMarketData();
 setInterval(loadMarketData, 5 * 60 * 1000);
+['moverList', 'topGainers', 'topLosers', 'watchTable'].forEach(id => {
+  document.getElementById(id).addEventListener('click', event => {
+    const button = event.target.closest('button[data-stock]');
+    if (button) selectStock(button.dataset.stock, { scroll: true });
+  });
+});
+window.addEventListener('resize', () => {
+  const item = currentMarketData?.stocks?.[selectedStockCode];
+  if (item) drawStockChart(item.series || [{ date: item.date, close: item.close }]);
+});
 
 const modal=document.getElementById('searchModal');
 document.getElementById('searchBtn').onclick=()=>{modal.classList.add('open');document.getElementById('searchInput').focus()};
