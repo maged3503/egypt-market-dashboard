@@ -1,54 +1,49 @@
 #!/usr/bin/env python3
-"""Fetch and publish the latest EGX-related headlines from FoudaLens public news page."""
+"""Fetch and publish Arabic Egypt market headlines from Google News RSS."""
 import json
 import re
 from datetime import datetime, timezone
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
-from html.parser import HTMLParser
+from xml.etree import ElementTree
 
-SOURCE_URL = "https://foudalens.com/en/news"
+SOURCE_URL = "https://news.google.com/rss/search?" + urlencode({
+    "q": "البورصة المصرية",
+    "hl": "ar",
+    "gl": "EG",
+    "ceid": "EG:ar",
+})
 OUT_FILE = "news.json"
 
-class NewsLinks(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.items = []
-        self.active = None
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if tag == "a" and attrs.get("href"):
-            href = urljoin(SOURCE_URL, attrs["href"])
-            path = urlparse(href).path
-            if urlparse(href).netloc.endswith("foudalens.com") and re.search(r"/en/news/[^/]+", path):
-                self.active = {"url": href, "text": ""}
-    def handle_data(self, data):
-        if self.active is not None:
-            self.active["text"] += " " + data
-    def handle_endtag(self, tag):
-        if tag == "a" and self.active is not None:
-            title = re.sub(r"\\s+", " ", self.active["text"]).strip()
-            if len(title) >= 18 and not title.lower().startswith(("read more", "next", "previous")):
-                self.items.append({"title": title, "url": self.active["url"]})
-            self.active = None
+def contains_arabic(text):
+    return re.search(r"[\u0600-\u06ff]", text) is not None
 
 request = Request(SOURCE_URL, headers={"User-Agent": "Mozilla/5.0 (compatible; EGXDashboardNewsBot/1.0)"})
 with urlopen(request, timeout=25) as response:
-    page = response.read().decode("utf-8", errors="replace")
-parser = NewsLinks()
-parser.feed(page)
-seen, headlines = set(), []
-for item in parser.items:
-    key = item["url"]
-    if key not in seen:
-        seen.add(key)
-        headlines.append(item)
+    feed = ElementTree.fromstring(response.read())
+
+headlines = []
+seen = set()
+for item in feed.findall(".//item"):
+    title = (item.findtext("title") or "").strip()
+    url = (item.findtext("link") or "").strip()
+    source = (item.findtext("source") or "").strip()
+    if source:
+        for separator in (" - ", " – ", " — "):
+            suffix = separator + source
+            if title.endswith(suffix):
+                title = title[:-len(suffix)].strip()
+                break
+    if len(title) < 8 or not contains_arabic(title) or not url.startswith("https://") or url in seen:
+        continue
+    seen.add(url)
+    headlines.append({"title": title, "url": url, "source": source or "مصدر إخباري"})
     if len(headlines) >= 25:
         break
 if len(headlines) < 3:
-    raise SystemExit(f"News page scrape returned only {len(headlines)} usable links; keeping existing feed.")
+    raise SystemExit(f"Arabic news feed returned only {len(headlines)} usable headlines; keeping existing feed.")
 payload = {
-    "source": "FoudaLens · EGX news and disclosures",
+    "source": "أخبار البورصة المصرية · Google News",
     "sourceUrl": SOURCE_URL,
     "updatedAt": datetime.now(timezone.utc).isoformat(),
     "items": headlines,

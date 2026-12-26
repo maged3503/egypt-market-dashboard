@@ -22,35 +22,30 @@
 
   <div class="market-strip">
     <div class="container strip-inner">
-      <div class="market-status"><span class="live-dot demo-dot"></span><b>البورصة المصرية</b><span>آخر إغلاق يومي</span></div>
-      <div class="ticker live-source-ticker"><div id="tvTickerTape" class="tv-ticker"><span class="widget-fallback">شريط أسعار TradingView المتأخرة — تحميل البيانات الخارجية</span></div>
-        <div><span>EGX30</span><b id="ticker-egx30">—</b></div>
-        <div><span>EGX70</span><b id="ticker-egx70">—</b></div>
-        <div><span>EGX100</span><b id="ticker-egx100">—</b></div>
-        <div><span id="ticker-session-date">إغلاق الجلسة السابقة</span><b>بيانات يومية</b></div>
-      </div>
-      <div class="date-box"><span>مصادر بيانات السوق</span><b>EGX · TradingView · Investing</b></div>
+      <div class="market-status"><span class="live-dot demo-dot"></span><b>أسعار آخر إغلاق</b><span>قد تكون متأخرة</span></div>
+      <div id="marketTicker" class="ticker ticker-market" aria-label="أسعار آخر إغلاق"><span class="ticker-loading">جارٍ تحميل الأسعار...</span></div>
+      <div class="date-box"><span id="ticker-session-date">تاريخ آخر إغلاق</span><b id="ticker-data-source">Yahoo Finance</b></div>
     </div>
   </div>
   <div class="headline-ribbon" aria-label="شريط الأخبار والإفصاحات المتحرك"><strong>شريط الأخبار والإفصاحات</strong><div class="headline-track" id="newsTicker"><span class="news-loading">جارٍ تحميل آخر الأخبار من المصدر…</span></div></div>
 
   <main class="container page">
     <div class="breadcrumb"><a href="#market">الرئيسية</a><span>‹</span><a href="#financial-indicators">البورصة المصرية</a><span>‹</span><b>مؤشرات وأسواق المال</b></div>
-    <div class="portal-heading"><div><span class="portal-kicker">EGYPT FINANCIAL MARKETS</span><h1>أسواق المال المصرية</h1><p>متابعة المؤشرات والأسهم والتحليلات في مكان واحد</p></div><div class="portal-date"><span>بيانات السوق</span><b>آخر إغلاق متاح</b></div></div><div class="data-notice" role="status"><strong>الأسعار داخل الموقع:</strong> شريط الأسعار والرسم البياني يعرضان أدوات TradingView وقد تكون البيانات متأخرة حسب مزود السوق. جدول الإغلاقات التاريخية يُحدّث آلياً من ملف بيانات الموقع. تاريخ ومصدر كل معلومة مهمان؛ لا نعرض أرقامًا تقديرية.</div>
+    <div class="portal-heading"><div><span class="portal-kicker">EGYPT FINANCIAL MARKETS</span><h1>أسواق المال المصرية</h1><p>متابعة المؤشرات والأسهم والتحليلات في مكان واحد</p></div><div class="portal-date"><span>بيانات السوق</span><b>آخر إغلاق متاح</b></div></div><div class="data-notice" role="status"><strong>الأسعار داخل الموقع:</strong> شريط الأسعار يعرض إغلاقات يومية من مصدر البيانات، والرسم البياني من TradingView؛ قد تكون الأسعار متأخرة. تاريخ ومصدر كل معلومة مهمان، ولا نعرض أرقامًا تقديرية.</div>
 
     <section class="hero-grid" id="market">
       <article class="main-card">
         <div class="card-head"><div><p class="eyebrow">المؤشر الرئيسى</p><h1>EGX30</h1></div><button class="outline-button">★ إضافة للمفضلة</button></div>
         <div class="quote-row"><div><strong>إغلاقات آخر جلسة</strong><span class="quote-change">أسعار إغلاق يومية — قد تتأخر</span></div><div class="market-open"><span class="live-dot demo-dot"></span>آخر جلسة مكتملة</div></div>
-        <div class="chart-toolbar"><div class="source-tabs"><span>إغلاقات EGX30 لآخر الجلسات</span></div><div class="chart-tools"><span>Yahoo Finance</span></div></div>
+        <div class="chart-toolbar"><div class="source-tabs"><span>الرسم البياني لسهم CIB</span></div><div class="chart-tools"><span>TradingView</span></div></div>
         <div class="chart-wrap"><div id="tvMainChart" class="tv-chart"><span class="widget-fallback">رسم بياني خارجي من TradingView — الأسعار قد تكون متأخرة حسب مزود البيانات</span></div></div>
-        <div class="chart-stats"><div><span>مصدر الأسعار</span><b>Yahoo Finance</b></div><div><span>آخر جلسة</span><b id="sourceStatus">بانتظار البيانات</b></div><div><span>تحديث المصدر</span><b>يومياً</b></div><div><span>صفحة المؤشر</span><b><a href="https://finance.yahoo.com/quote/%5ECASE30/" target="_blank" rel="noopener noreferrer">فتح ↗</a></b></div></div>
+        <div class="chart-stats"><div><span>مصدر الرسم</span><b>TradingView</b></div><div><span>آخر إغلاق محفوظ</span><b id="sourceStatus">بانتظار البيانات</b></div><div><span>تحديث الأسعار</span><b>يومياً</b></div><div><span>بيانات المؤشر</span><b><a href="https://finance.yahoo.com/quote/%5ECASE30/" target="_blank" rel="noopener noreferrer">Yahoo Finance ↗</a></b></div></div>
       </article>
 
       <aside class="side-column">
         <article class="mini-card market-summary">
-          <div class="section-title"><h2>ملخص السوق</h2><span>اليوم</span></div>
-          <div class="summary-ring"><div class="ring ring-empty"><span>—</span><small>غير متاح</small></div><div class="summary-list"><div><i class="green"></i><span>الرابحون</span><b>—</b></div><div><i class="red"></i><span>الخاسرون</span><b>—</b></div><div><i class="gray"></i><span>بدون تغير</span><b>—</b></div></div></div>
+          <div class="section-title"><h2>ملخص الأسهم المتاحة</h2><span>آخر إغلاق</span></div>
+          <div class="summary-ring"><div class="ring ring-empty" id="marketRing"><span id="marketStockCount">—</span><small>سهم متاح</small></div><div class="summary-list"><div><i class="green"></i><span>الرابحون</span><b id="marketGainers">—</b></div><div><i class="red"></i><span>الخاسرون</span><b id="marketLosers">—</b></div><div><i class="gray"></i><span>بدون تغير</span><b id="marketUnchanged">—</b></div></div></div>
           <div class="volume-grid"><div><span>قيمة التداول</span><b>غير متاحة</b></div><div><span>حجم التداول</span><b>غير متاح</b></div></div>
         </article>
         <article class="mini-card movers">
@@ -67,7 +62,7 @@
 
 
     <section class="live-board" id="daily-board"><div class="section-heading"><div><p class="eyebrow">قراءة من بيانات الإغلاق المتاحة</p><h2>متابعة الأسهم اليومية</h2><p class="section-description">ترتيب الأسهم حسب نسبة التغير المسجلة في ملف البيانات الحالي، وليس توصية استثمارية.</p></div><span class="board-date" id="boardDate">تاريخ البيانات: —</span></div><div class="board-grid"><article class="board-panel"><h3>الأكثر ارتفاعًا ضمن القائمة</h3><div id="topGainers" class="board-list"><p>تحميل البيانات…</p></div></article><article class="board-panel"><h3>الأكثر انخفاضًا ضمن القائمة</h3><div id="topLosers" class="board-list"><p>تحميل البيانات…</p></div></article><article class="board-panel board-wide"><h3>قائمة متابعة الأسهم</h3><div class="watch-table" id="watchTable"><p>تحميل البيانات…</p></div></article></div><p class="board-disclaimer">هذه المقارنة تقتصر على الأسهم الموجودة في بيانات الموقع حاليًا. لا تمثل جميع أسهم البورصة المصرية، وقد تكون البيانات متأخرة أو غير مكتملة.</p></section>
-    <section class="financial-section" id="financial-indicators"><div class="section-heading"><div><p class="eyebrow">بيانات آخر جلسة متاحة</p><h2>المؤشرات المالية</h2><p class="section-description">قيم الإغلاق ونسب التغير من ملف بيانات السوق الحالي؛ قد تكون غير متاحة أو متأخرة حسب المصدر.</p></div></div><div class="financial-cards"><article class="financial-card"><span>المؤشر الرئيسي</span><h3>EGX30</h3><b id="financial-egx30">—</b><small id="financial-egx30-change">بانتظار البيانات</small></article><article class="financial-card"><span>مؤشر الشركات الصغيرة والمتوسطة</span><h3>EGX70</h3><b id="financial-egx70">—</b><small id="financial-egx70-change">بانتظار البيانات</small></article><article class="financial-card"><span>المؤشر الأوسع</span><h3>EGX100</h3><b id="financial-egx100">—</b><small id="financial-egx100-change">بانتظار البيانات</small></article><article class="financial-card"><span>مؤشر EGX30 Capped</span><h3>EGX30 Capped</h3><b id="financial-capped">—</b><small id="financial-capped-change">بانتظار البيانات</small></article></div><div class="data-source-note">مصادر الموقع: EGX الرسمي للإفصاحات، TradingView للعرض البياني/الأسعار المتاحة، Investing.com للأخبار. ملف الإغلاقات التاريخية الحالي يُحدّث منفصلًا؛ قد يتأخر أو تكون تغطيته جزئية.</div></section>
+    <section class="financial-section" id="financial-indicators"><div class="section-heading"><div><p class="eyebrow">بيانات آخر جلسة متاحة</p><h2>مؤشرات السوق</h2><p class="section-description">إغلاق المؤشرات ونسبة التغير، إن توفرت من مصدر البيانات.</p></div><span class="board-date" id="financialDataDate">جارٍ تحميل البيانات...</span></div><div class="financial-cards"><article class="financial-card"><span>المؤشر الرئيسي</span><h3>EGX30</h3><b id="financial-egx30">—</b><small id="financial-egx30-change">جارٍ تحميل البيانات...</small></article><article class="financial-card"><span>مؤشر الشركات الصغيرة والمتوسطة</span><h3>EGX70</h3><b id="financial-egx70">—</b><small id="financial-egx70-change">جارٍ تحميل البيانات...</small></article><article class="financial-card"><span>المؤشر الأوسع</span><h3>EGX100</h3><b id="financial-egx100">—</b><small id="financial-egx100-change">جارٍ تحميل البيانات...</small></article><article class="financial-card"><span>مؤشر EGX30 Capped</span><h3>EGX30 Capped</h3><b id="financial-capped">—</b><small id="financial-capped-change">جارٍ تحميل البيانات...</small></article></div><div class="data-source-note">تعرض الصفحة فقط القيم المتاحة من المصدر ولا تستبدل البيانات الناقصة بتقديرات. بيانات الشركات مثل مضاعف الربحية والتوزيعات غير متوفرة ضمن هذا المصدر.</div></section>
 
     <section class="analysts-section" id="analysts"><div class="section-heading"><div><p class="eyebrow">آراء وتحليلات السوق</p><h2>المحللون</h2><p class="section-description">مساحة مخصصة لملفات المحللين وتقاريرهم وتوصياتهم المنشورة.</p></div></div><div class="analyst-empty"><div class="analyst-icon">✦</div><h3>قسم المحللين جاهز لاستقبال المحتوى</h3><p>لم تتم إضافة أسماء محللين أو تقارير أو توصيات حتى الآن. سنعرض هنا المحتوى الموثق مع اسم المحلل وتاريخ النشر والمصدر، دون إنشاء توصيات افتراضية.</p></div></section>
 
@@ -77,7 +72,7 @@
         <a href="https://www.tradingview.com/markets/stocks-egypt/" target="_blank" rel="noopener noreferrer"><span class="news-thumb navy">TV</span><div><small>بيانات ورسوم بيانية</small><h3>TradingView — أسهم مصر</h3></div></a>
         <a href="https://www.investing.com/equities/egypt" target="_blank" rel="noopener noreferrer"><span class="news-thumb greenbg">INV</span><div><small>أخبار وأسواق</small><h3>Investing.com — السوق المصري</h3></div></a>
       </div></article>
-      <article class="sector-card"><div class="section-title"><h2>أداء القطاعات</h2><span>اليوم</span></div><div class="sector-list" id="sectorList"></div></article>
+      <article class="sector-card"><div class="section-title"><h2>أداء القطاعات</h2><span>اليوم</span></div><div class="sector-list" id="sectorList"><p class="unavailable">بيانات القطاعات غير متاحة من مصدر الأسعار الحالي.</p></div></article>
     </section>
   </main>
 
